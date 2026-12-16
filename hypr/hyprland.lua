@@ -263,6 +263,7 @@ hl.config({
 -- NOTE: These are the most important thing for your hyprland to work properly.
 
 hl.on("hyprland.start", function()
+    hl.exec_cmd("kitty -1 --start-as=hidden")
     hl.exec_cmd("waybar &")
     hl.exec_cmd("dunst -config <(envsubst < ~/.config/dunst/dunstrc) &")
     hl.exec_cmd("~/.config/hypr/wallpaper.sh \"$(cat ~/.config/hypr/current_wallpaper 2>/dev/null || echo \"$HOME/Pictures/wallpaper/arch1.png\")\"")
