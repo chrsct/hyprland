@@ -1,37 +1,48 @@
 {
-    "position": "top",
-    "layer": "top", 
-    "margin-top": 0,
-    "margin-bottom": 0,
+    "position": "left",
+    "layer": "top",
+    "width": 38,
+    "margin-top": 10,
+    "margin-bottom": 10,
+    "margin-left": 8,
+    "margin-right": 0,
 
     "modules-left": [
-        "custom/arch",
         "hyprland/workspaces"
     ],
 
     "modules-right": [
+        "network",
         "battery",
-        "clock",
         "pulseaudio",
+        "clock",
         "tray"
     ],
-
-    "custom/arch": {
-        "exec": "~/.config/waybar/scripts/arch_stats.sh",
-        "return-type": "json",
-        "interval": 1,
-        "format": "{}"
-    },
 
     "hyprland/workspaces": {
         "format": "{icon}",
         "sort-by-number": true,
+        "tooltip": false,
         "format-icons": {
             "active": "●",
-            "default": "○",
+            "default": "·",
             "urgent": "!"
         },
-        "on-click": "activate"
+        "on-click": "activate",
+        "align": 0.5,
+        "justify": "center"
+    },
+
+"network": {
+        "format-wifi": "{icon}",
+        "format-icons": ["▁", "▂", "▄", "▆", "█"],
+        "format-ethernet": "ETH",
+        "format-disconnected": "--",
+        "align": 0.5,
+        "justify": "center",
+        "tooltip-format-wifi": "<b>{essid}</b>\n<span color='#888888'>Signal:</span> {signalStrength}%\n<span color='#888888'>IP:</span> {ipaddr}",
+        "tooltip-format-ethernet": "<b>Ethernet</b>\n<span color='#888888'>IP:</span> {ipaddr}",
+        "tooltip-format-disconnected": "<b>Disconnected</b>"
     },
 
     "battery": {
@@ -39,21 +50,34 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
-        "format-plugged": " {capacity}%",
-        "format-full": "󰁹 {capacity}%",
-        "format-discharging": "{icon} {capacity}%",
-        "format-icons": ["", "", "", "", ""],
+        "format": "{capacity}%",
+        "format-charging": "{capacity}%+",
+        "format-plugged": "{capacity}%",
+        "format-full": "100%",
         "interval": 10,
+        "align": 0.5,
+        "justify": "center",
         "tooltip-format": "<b>Discharging</b>\n<span color='#888888'>Capacity:</span> {capacity}%\n<span color='#888888'>Remaining:</span> {time}\n<span color='#888888'>Power Draw:</span> {power}W",
         "tooltip-format-charging": "<b>Charging</b>\n<span color='#888888'>Capacity:</span> {capacity}%\n<span color='#888888'>Time to full:</span> {time}\n<span color='#888888'>Power Draw:</span> {power}W",
         "tooltip-format-plugged": "<b>Fully Charged</b>\n<span color='#888888'>Capacity:</span> {capacity}%"
     },
 
+    "pulseaudio": {
+        "format": "{volume}",
+        "format-muted": "M",
+        "scroll-step": 5,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "max-volume": 130,
+        "align": 0.5,
+        "justify": "center",
+        "tooltip-format": "<b>Audio</b>\n<span color='#888888'>Device:</span> {desc}\n<span color='#888888'>Volume:</span> {volume}%"
+    },
+
     "clock": {
-        "format": "{:%I:%M %p}",
+        "format": "{:%I\n%M\n%p}",
         "interval": 60,
+        "align": 0.5,
+        "justify": "center",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
             "mode": "month",
@@ -75,21 +99,8 @@
         }
     },
 
-    "pulseaudio": {
-        "tooltip": true,
-        "format": "{volume}%",
-        "format-bluetooth": "{icon}  {volume}% ",
-        "format-muted": "{volume}M", 
-        "format-icons": {
-            "default": ["", "", ""]
-        },
-        "scroll-step": 5,
-        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-        "max-volume": 130,
-        "tooltip-format": "<b>Audio Output</b>\n<span color='#888888'>Device:</span> {desc}\n<span color='#888888'>Volume:</span> {volume}%"
-    },
-
     "tray": {
-        "spacing": 10
+        "spacing": 6,
+        "icon-size": 14
     }
 }
